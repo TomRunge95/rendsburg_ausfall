@@ -113,8 +113,9 @@ send_telegram <- function(message) {
     encode = "form"
   )
 
-  if(status_code(res) >= 300) {
-    warning("Telegram API meldet Status ", status_code(res))
+  stop_for_status(res)
+  if (!isTRUE(content(res, "parsed", encoding = "UTF-8")$ok)) {
+    stop("Telegram hat den Versand nicht bestätigt.")
   }
 
   res
@@ -300,8 +301,6 @@ current_alert_state <- df_alert %>%
   select(alert_key, alert_signature) %>%
   distinct()
 
-write_alert_state(current_alert_state, state_path)
-
 if(nrow(df_alert_new) > 0){
   header <- paste0("🚨 <b>DB Meldungen Rendsburg</b>\nStand: ", format(now_berlin, "%H:%M"), " Uhr\n\n")
   alert_items <- vapply(
@@ -318,3 +317,5 @@ if(nrow(df_alert_new) > 0){
 } else {
   message("ℹ️ Keine Meldungen gefunden.")
 }
+
+write_alert_state(current_alert_state, state_path)

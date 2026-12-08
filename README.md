@@ -89,7 +89,15 @@ auch manuell über `workflow_dispatch` starten.
 ## Grenzen
 
 - Das Projekt ist ein persönliches Automatisierungsskript für Rendsburg.
-- Es sind keine automatisierten Tests im Repository enthalten.
-- Der Meldungsstatus wird vor dem Telegram-Versand gespeichert. Schlägt der
-  Versand fehl, wird dieselbe unveränderte Meldung beim nächsten Lauf nicht
-  automatisch erneut versucht.
+- Der Meldungsstatus wird erst nach Bestätigung aller Nachrichten gespeichert.
+  Bei einem teilweise fehlgeschlagenen Versand können bereits bestätigte
+  Teilnachrichten beim nächsten Lauf erneut gesendet werden.
+
+## Tests
+
+Der Test prüft erfolgreiche und fehlgeschlagene Telegram-Antworten sowie die
+Speicherung des Versandstatus, ohne echte Nachrichten zu senden:
+
+```bash
+Rscript tests/test_delivery.R
+```
